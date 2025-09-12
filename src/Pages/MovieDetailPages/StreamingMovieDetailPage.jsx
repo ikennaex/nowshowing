@@ -45,7 +45,7 @@ const StreamingMovieDetailPage = () => {
 
   if (!movie) return null;
   return (
-    <div className="p-6 text-white bg-black min-h-screen">
+    <div className="p-6 text-white bg-black min-h-screen fade-in">
       <div className="max-w-4xl mx-auto flex flex-col lg:flex-row gap-6 mt-20">
         <img
           src={movie.posterUrl}
