@@ -83,7 +83,7 @@ const CreateAd = () => {
         </p>
         <p className="text-sm text-gray-400 py-4">
           Video file limit:{" "}
-          <span className="font-semibold text-customBlue">30MB</span>
+          <span className="font-semibold text-customBlue">50MB</span>
         </p>
         <p className="text-sm text-gray-400 py-4">
           Video length limit:{" "}
