@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { baseUrl } from "../../baseUrl";
+import { ToastContainer, toast } from 'react-toastify';
 
 const CreateBlogPost = () => {
   const navigate = useNavigate();
@@ -46,7 +47,10 @@ const CreateBlogPost = () => {
     setLoading(true);
     try {
       await axios.post(`${baseUrl}blog`, formData);
-      alert("Post created successfully!");
+      toast.success("Post created successfully!", {
+        autoClose: 3000,
+        position: "top-right",
+      });
       navigate("/admin/blogposts");
     } catch (err) {
       setError("Failed to create post");

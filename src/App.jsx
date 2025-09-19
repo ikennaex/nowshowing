@@ -34,6 +34,7 @@ import AdminLoginPage from './Pages/Admin/AdminLoginPage'
 import { AdminContextProvider } from './Context/AdminContext'
 import AdminProtectedRoutes from './ProtectedRoutes/AdminProtectedRoutes'
 import axios from 'axios'
+import { ToastContainer, toast } from 'react-toastify';
 
 axios.defaults.withCredentials = true;
 
@@ -82,6 +83,7 @@ const App = () => {
       </div>
       <Footer/>
       </AdminContextProvider>
+      <ToastContainer />
     </div>
   )
 }

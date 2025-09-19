@@ -3,6 +3,7 @@ import axios from "axios";
 import { baseUrl } from "../../baseUrl";
 import { Link, useNavigate } from "react-router-dom";
 import AdminNav from "../../Components/Admin/AdminNav";
+import { ToastContainer, toast } from 'react-toastify';
 
 const CreateStreamingMovie = () => {
   const navigate = useNavigate();
@@ -75,11 +76,17 @@ const CreateStreamingMovie = () => {
       await axios.post(`${baseUrl}streaming`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      alert("Movie created successfully!");
+      toast.success("Movie created successfully!", {
+        autoClose: 3000,
+        position: "top-right",
+      });
       navigate("/admin");
     } catch (err) {
       console.error("Failed to create movie", err);
-      alert("Error creating movie");
+      toast.error("Error creating movie", {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } finally {
       setLoading(false);
     }

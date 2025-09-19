@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { baseUrl } from '../../../baseUrl';
 import Loader from '../../../Components/Loader';
+import { ToastContainer, toast } from 'react-toastify';
 
 const EditBlogPost = () => {
     const { id } = useParams();
@@ -52,7 +53,10 @@ const EditBlogPost = () => {
         navigate('/admin/blog'); // Navigate only after success
       } catch (err) {
         setError('Failed to update post');
-        alert('Failed to update post');
+        toast.error('Failed to update post', {
+        autoClose: 3000,
+        position: "top-right",
+      });
       } finally {
         setSubmitting(false); // Always hide loader after
       }

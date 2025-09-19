@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { baseUrl } from '../../baseUrl';
 import Loader from '../Loader';
+import { ToastContainer, toast } from 'react-toastify';
 
 const AdminMovies = () => {
   const navigate = useNavigate();
@@ -42,11 +43,17 @@ const AdminMovies = () => {
   const handleDelete = async (type, id) => {
     try {
       await axios.delete(`${baseUrl}${type}/${id}`);
-      alert('Movie deleted');
+      toast.success('Movie deleted', {
+        autoClose: 3000,
+        position: "top-right",
+      });
       fetchMovies(); // Re-fetch to update UI
     } catch (err) {
       console.error('Delete failed:', err);
-      alert('Failed to delete movie');
+      toast.success('Failed to delete movie', {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } finally {
       setLoading(false);
     }

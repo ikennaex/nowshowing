@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { baseUrl } from "../../baseUrl";
+import { ToastContainer, toast } from 'react-toastify';
 
 const CreateAd = () => {
   const navigate = useNavigate();
@@ -46,13 +47,19 @@ const CreateAd = () => {
     try {
       setLoading(true);
       await axios.post(`${baseUrl}advert`, formData);
-      alert("Ad created successfully!");
+      toast.success("Ad created successfully!", {
+        autoClose: 3000,
+        position: "top-right",
+      });
       setAdDetails({ title: "", link: "", media: null });
       navigate("/admin/viewrunningads");
     } catch (err) {
       console.log(err)
       setError(err.response.data.message || "Failed to create ad");
-      alert(error)
+      toast.error(err.response.data.message, {
+        autoClose: 3000,
+        position: "top-right",
+      });
       console.error(err);
     } finally {
       setLoading(false);

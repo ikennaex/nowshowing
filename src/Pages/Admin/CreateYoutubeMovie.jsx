@@ -3,6 +3,7 @@ import axios from 'axios';
 import { baseUrl } from '../../baseUrl';
 import AdminNav from '../../Components/Admin/AdminNav';
 import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
 
 const CreateYoutubeMovie = () => {
   const [preview, setPreview] = useState(null);
@@ -76,11 +77,17 @@ const CreateYoutubeMovie = () => {
           "Content-Type": "multipart/form-data",
         },
       });
-      alert("Movie created successfully!");
+      toast.success("Movie created successfully!", {
+        autoClose: 3000,
+        position: "top-right",
+      });
       navigate('/admin');
     } catch (err) {
       console.error("Failed to create movie", err);
-      alert("Error creating movie");
+      toast.error("Error creating movie", {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } finally {
       setLoading(false);
     }

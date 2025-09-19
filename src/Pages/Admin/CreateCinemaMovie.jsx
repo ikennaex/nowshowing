@@ -3,6 +3,7 @@ import axios from 'axios';
 import { baseUrl } from '../../baseUrl';
 import AdminNav from '../../Components/Admin/AdminNav';
 import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
 
 const CreateCinemaMovie = () => {
   const navigate = useNavigate();
@@ -68,8 +69,11 @@ const CreateCinemaMovie = () => {
         const response = await axios.post(`${baseUrl}cinema`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
-        const cinemaMovieId = response.data._id; // Assuming the response contains the created movie ID
-        alert('Movie created successfully!');
+        const cinemaMovieId = response.data._id; 
+        toast.success('Movie created successfully!', {
+        autoClose: 3000,
+        position: "top-right",
+      });
         navigate(`/admin/setshowtime/${cinemaMovieId}`);
       } catch (err) {
         if (err.response) {
@@ -77,7 +81,10 @@ const CreateCinemaMovie = () => {
         } else {
           console.error('Request error:', err.message);
         }
-        alert('Error creating movie');
+        toast.error('Error creating movie', {
+        autoClose: 3000,
+        position: "top-right",
+      });
       } finally {
         setLoading(false);
       }

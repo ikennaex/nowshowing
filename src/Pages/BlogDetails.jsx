@@ -8,6 +8,7 @@ import { ArrowLeft, Trash2Icon } from "lucide-react";
 import { useContext } from "react";
 import { AdminContext } from "../Context/AdminContext";
 import AdvertDisplay from "../Components/AdvertDisplay";
+import { ToastContainer, toast } from 'react-toastify';
 
 const BlogDetails = () => {
   const { id } = useParams();
@@ -59,10 +60,16 @@ const BlogDetails = () => {
       setFormData({ user: "", text: "" });
       fetchComments();
       console.log(response);
-      alert(response.data.message);
+      toast.success(response.data.message, {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } catch (err) {
       console.log(err);
-      alert(err.response.data.message);
+      toast.error(err.response.data.message, {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } finally {
       setCommentLoading(false);
     }
@@ -74,10 +81,16 @@ const BlogDetails = () => {
       const response = await axios.delete(`${baseUrl}comments`, {data: { commentId}});
       fetchComments()
       console.log(response);
-      alert(response.data.message);
+      toast.success(response.data.message, {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } catch (err) {
       console.log(err);
-      alert(err.response.data.message);
+      toast.error(err.response.data.message, {
+        autoClose: 3000,
+        position: "top-right",
+      });
     }
   };
 

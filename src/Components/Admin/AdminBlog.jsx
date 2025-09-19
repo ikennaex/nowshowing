@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { baseUrl } from "../../baseUrl";
 import axios from "axios";
 import { useState } from "react";
+import { ToastContainer, toast } from 'react-toastify';
 
 const AdminBlog = ({ posts = [] }) => {
   const navigate = useNavigate();
@@ -13,11 +14,17 @@ const AdminBlog = ({ posts = [] }) => {
     try {
       setLoading(true);
       await axios.delete(`${baseUrl}blog/${id}`);
-        alert('Post deleted');
+        toast.success('Post deleted', {
+        autoClose: 3000,
+        position: "top-right",
+      });
         // fetchPosts(); // Re-fetch to update UI
       } catch (err) {
         console.error('Delete failed:', err);
-        alert('Failed to delete post');
+        toast.error('Failed to delete post', {
+        autoClose: 3000,
+        position: "top-right",
+      });
       } finally {
         setLoading(false);
       }

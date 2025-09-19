@@ -3,6 +3,7 @@ import React, { useContext, useState } from "react";
 import { baseUrl } from "../../baseUrl";
 import { Navigate, useNavigate } from "react-router-dom";
 import { AdminContext } from "../../Context/AdminContext";
+import { ToastContainer, toast } from 'react-toastify';
 
 
 
@@ -23,13 +24,19 @@ const AdminLoginPage = () => {
       const response = await axios.post(`${baseUrl}adminlogin`, { email, password }, { withCredentials: true });
         setAdmin(response.data);
       console.log("Login successful:", response.data);
-      alert("Login successful");
+      toast.success("Login successful", {
+        autoClose: 3000,
+        position: "top-right",
+      });
       navigate("/admin")
     } catch (err) {
       console.error("Login error:", err);
       const message = err.response?.data?.message || "Invalid credentials";
       setError(message);
-      alert(message);
+      toast.error(message, {
+        autoClose: 3000,
+        position: "top-right",
+      });
     } finally {
       setLoading(false);
     }

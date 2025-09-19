@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { baseUrl } from "../../../baseUrl";
 import Loader from "../../../Components/Loader";
+import { ToastContainer, toast } from 'react-toastify';
 
 const EditYoutubeMovie = () => {
   const { id } = useParams();
@@ -75,11 +76,17 @@ const EditYoutubeMovie = () => {
 
     try {
       await axios.put(`${baseUrl}youtube/${id}`, payload);
-      alert('Movie updated successfully!');
+      toast.success('Movie updated successfully!', {
+        autoClose: 3000,
+        position: "top-right",
+      });
       navigate('/admin'); // optional redirect
     } catch (err) {
       console.error('Failed to update movie', err);
-      alert('Error updating movie');
+      toast.error('Error updating movie', {
+        autoClose: 3000,
+        position: "top-right",
+      });
     }
   };
 
