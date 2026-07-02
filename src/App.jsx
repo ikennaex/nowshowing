@@ -35,6 +35,8 @@ import { AdminContextProvider } from './Context/AdminContext'
 import AdminProtectedRoutes from './ProtectedRoutes/AdminProtectedRoutes'
 import axios from 'axios'
 import { ToastContainer, toast } from 'react-toastify';
+import DeleteAccountPage from './Pages/DeleteAccountPage'
+import DeleteAccountRequest from './Pages/DeleteAccountRequest'
 
 axios.defaults.withCredentials = true;
 
@@ -59,6 +61,8 @@ const App = () => {
         <Route path="/cinema" element={<CinemaPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacypolicy" element={<Privacypolicy />} />
+        <Route path="/privacy/delete-account" element={<DeleteAccountPage />} />
+        <Route path="/privacy/delete-account-request" element={<DeleteAccountRequest />} />
 
         {/* admin login */}
         <Route path="/admin/login" element={<AdminLoginPage />} />

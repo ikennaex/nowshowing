@@ -49,6 +49,9 @@ const Footer = () => {
               <Link to= "/privacypolicy">
               <li>Privacy policy</li>
               </Link>
+              <Link to= "/privacy/delete-account">
+              <li>Request Account Delete</li>
+              </Link>
             </ul>
           </div>
         </div>
