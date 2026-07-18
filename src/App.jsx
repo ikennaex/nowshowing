@@ -38,12 +38,11 @@ import UserDetailPage from './Pages/Admin/Users/UserDetailPage'
 import { AdminContextProvider } from './Context/AdminContext'
 import AdminProtectedRoutes from './ProtectedRoutes/AdminProtectedRoutes'
 import axios from 'axios'
-import { ToastContainer, toast } from 'react-toastify';
 import DeleteAccountPage from './Pages/DeleteAccountPage'
 import DeleteAccountRequest from './Pages/DeleteAccountRequest'
 import AdminDashboard from './Components/Admin/AdminDashboard'
 import { baseUrl } from './baseUrl'
-import { ToastProvider } from './context/ToastContext'
+import { ToastProvider } from './Context/ToastContext'
 
 axios.defaults.withCredentials = true;
 
