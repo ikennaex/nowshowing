@@ -1,7 +1,3 @@
-// context/ToastContext.jsx
-// Lightweight toast system (no external library) so we never fall back to
-// window.alert(). Wrap your app (or just /admin routes) in <ToastProvider>.
-
 import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 
 const ToastContext = createContext(null);

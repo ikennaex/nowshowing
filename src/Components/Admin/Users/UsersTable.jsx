@@ -2,10 +2,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Pencil, ShieldCheck, ShieldOff, ShieldAlert, Wallet, Snowflake, Sun, CheckCircle2 } from 'lucide-react';
-import DataTable from '../../../components/shared/DataTable';
-import DropdownMenu from '../../../components/shared/DropdownMenu';
-import StatusBadge, { statusTone, verifiedTone } from '../../../components/shared/StatusBadge';
-import ConfirmModal from '../../../components/shared/ConfirmModal';
+import DataTable from '../../../components/Shared/DataTable';
+import DropdownMenu from '../../../components/Shared/DropdownMenu';
+import StatusBadge, { statusTone, verifiedTone } from '../../../components/Shared/StatusBadge';
+import ConfirmModal from '../../../components/Shared/ConfirmModal';
 import EditUserModal from './EditUserModal';
 import WalletActionModal from './WalletActionModal';
 import { formatCurrency, formatDate } from '../../../utils/formatters';

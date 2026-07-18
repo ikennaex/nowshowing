@@ -1,7 +1,7 @@
 // pages/admin/users/WalletActionModal.jsx
 import React, { useState } from 'react';
-import Modal from '../../../components/shared/Modal';
-import Spinner from '../../../components/shared/Spinner';
+import Modal from '../../../components/Shared/Modal';
+import Spinner from '../../../components/Shared/Spinner';
 import { creditWallet, debitWallet } from '../../../services/admin/users';
 import { useToast } from '../../../context/ToastContext';
 
