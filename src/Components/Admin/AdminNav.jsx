@@ -13,6 +13,7 @@ const AdminNav = () => {
     { label: "Blog Posts", path: "/admin/blogposts" },
     { label: "Create an Ad", path: "/admin/createad" },
     { label: "View Running Ads", path: "/admin/viewrunningads" },
+    { label: "VTU", path: "/admin-dashboard" },
   ].map((btn, i) => (
     <Link to={btn.path} key={i}>
       <button className="w-full px-4 py-2 rounded-xl border border-customBlue text-customBlue hover:bg-customBlue hover:text-white focus:bg-customBlue focus:text-white transition">

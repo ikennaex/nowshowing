@@ -31,18 +31,26 @@ import CinemaPage from './Pages/CinemaPage'
 import CreateAd from './Pages/Admin/CreateAd'
 import ViewRunningAds from './Pages/Admin/ViewRunningAds'
 import AdminLoginPage from './Pages/Admin/AdminLoginPage'
+
+import UsersPage from './Pages/Admin/Users/UsersPage'
+import UserDetailPage from './Pages/Admin/Users/UserDetailPage'
+
 import { AdminContextProvider } from './Context/AdminContext'
 import AdminProtectedRoutes from './ProtectedRoutes/AdminProtectedRoutes'
 import axios from 'axios'
 import { ToastContainer, toast } from 'react-toastify';
 import DeleteAccountPage from './Pages/DeleteAccountPage'
 import DeleteAccountRequest from './Pages/DeleteAccountRequest'
+import AdminDashboard from './Components/Admin/AdminDashboard'
+import { baseUrl } from './baseUrl'
+import { ToastProvider } from './context/ToastContext'
 
 axios.defaults.withCredentials = true;
 
 const App = () => {
   return (
     <div>
+      <ToastProvider>
       <AdminContextProvider>
       <ScrollToTop/>
       <Navbar/>
@@ -69,6 +77,11 @@ const App = () => {
 
         {/* ADMIN ROUTES */}
         <Route element={<AdminProtectedRoutes />}>
+        <Route path="/admin-dashboard"  element={<AdminDashboard endpoint={baseUrl + 'admin/dashboard'}  />} />
+
+        <Route path="/admin/users" element={<UsersPage />} />
+        <Route path="/admin/users/:id" element={<UserDetailPage />} />
+
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/admin/createcinemamovie" element={<CreateCinemaMovie />} />
         <Route path="/admin/setshowtime/:id" element={<SetShowtime />} />
@@ -87,7 +100,7 @@ const App = () => {
       </div>
       <Footer/>
       </AdminContextProvider>
-      <ToastContainer />
+      </ToastProvider>
     </div>
   )
 }

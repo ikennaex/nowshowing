@@ -1,0 +1,365 @@
+/* dashboard.css — "Ledger Console" theme for the VTU admin dashboard */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-canvas: #0B1220;
+  --bg-panel: #101A2E;
+  --bg-panel-raised: #16223A;
+  --border-hairline: #223252;
+  --text-primary: #E7ECF6;
+  --text-muted: #8C9BBF;
+  --accent-teal: #22D3AE;
+  --accent-amber: #F0B429;
+  --accent-coral: #FF6B6B;
+  --accent-violet: #A78BFA;
+  --accent-sky: #38BDF8;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+.vtu-dashboard {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.vtu-dashboard * {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.vtu-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.vtu-header h1 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.vtu-header .vtu-subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.vtu-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-teal);
+  background: rgba(34, 211, 174, 0.1);
+  border: 1px solid rgba(34, 211, 174, 0.3);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.vtu-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 0 0 rgba(34, 211, 174, 0.6);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 174, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 211, 174, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 211, 174, 0); }
+}
+
+/* ---------- Stats grid ---------- */
+
+.vtu-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.vtu-stat-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vtu-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent-color, var(--accent-teal));
+}
+
+.vtu-stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.vtu-stat-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.vtu-stat-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* signal bars, used as a decorative tick on a couple of stat cards */
+.vtu-signal-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  margin-right: 6px;
+}
+.vtu-signal-bars span {
+  width: 3px;
+  background: var(--accent-color, var(--accent-teal));
+  border-radius: 1px;
+  opacity: 0.85;
+}
+.vtu-signal-bars span:nth-child(1) { height: 40%; }
+.vtu-signal-bars span:nth-child(2) { height: 65%; }
+.vtu-signal-bars span:nth-child(3) { height: 85%; }
+.vtu-signal-bars span:nth-child(4) { height: 100%; }
+
+/* ---------- Panels (transactions / users) ---------- */
+
+.vtu-panels {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .vtu-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vtu-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vtu-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vtu-panel-header h2 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.vtu-panel-header .vtu-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.vtu-panel-body {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.vtu-empty-state {
+  padding: 32px 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---------- Transaction row ---------- */
+
+.vtu-tx-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-left: 3px solid var(--service-color, var(--text-muted));
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vtu-tx-row:last-child {
+  border-bottom: none;
+}
+
+.vtu-tx-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--service-color, var(--text-muted)) 16%, transparent);
+  color: var(--service-color, var(--text-muted));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.vtu-tx-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.vtu-tx-top-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vtu-tx-service {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vtu-tx-amount {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.vtu-tx-amount.credit { color: var(--accent-teal); }
+.vtu-tx-amount.debit { color: var(--text-primary); }
+
+.vtu-tx-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.vtu-tx-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.vtu-tx-ref {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.vtu-status-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.vtu-status-badge.success {
+  color: var(--accent-teal);
+  background: rgba(34, 211, 174, 0.12);
+}
+.vtu-status-badge.pending {
+  color: var(--accent-amber);
+  background: rgba(240, 180, 41, 0.12);
+}
+.vtu-status-badge.failed {
+  color: var(--accent-coral);
+  background: rgba(255, 107, 107, 0.12);
+}
+
+/* ---------- User row ---------- */
+
+.vtu-user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vtu-user-row:last-child {
+  border-bottom: none;
+}
+
+.vtu-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.vtu-user-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.vtu-user-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vtu-user-email {
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vtu-user-joined {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
