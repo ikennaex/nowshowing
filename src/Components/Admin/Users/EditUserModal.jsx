@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Modal from '../../../Components/Shared/Modal';
 import Spinner from '../../../Components/Shared/Spinner';
 import { updateUser } from '../../../services/admin/users';
-import { useToast } from '../../../context/ToastContext';
+import { useToast } from '../../../Context/ToastContext';
 
 const inputClass =
   'w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-teal-500 focus:outline-none';
