@@ -16,7 +16,7 @@ import {
   freezeWallet,
   unfreezeWallet,
 } from '../../../services/admin/users';
-import { useToast } from '../../../context/ToastContext';
+import { useToast } from '../../../Context/ToastContext';
 
 /**
  * Renders the users table itself plus every row-level action and the
