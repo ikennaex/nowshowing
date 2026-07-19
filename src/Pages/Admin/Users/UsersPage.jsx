@@ -2,8 +2,8 @@
 import React from 'react';
 import { RefreshCw } from 'lucide-react';
 import { useUsers } from '../../../hooks/useUsers';
-import SearchInput from '../../../components/Shared/SearchInput';
-import Pagination, { PageSizeSelect } from '../../../components/Shared/Pagination';
+import SearchInput from '../../../Components/Shared/SearchInput';
+import Pagination, { PageSizeSelect } from '../../../Components/Shared/Pagination';
 import UsersTable from '../../../Components/Admin/Users/UsersTable';
 
 export default function UsersPage() {
