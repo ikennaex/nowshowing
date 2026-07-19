@@ -1,4 +1,4 @@
-// components/AdminDashboard.jsx
+// Components/AdminDashboard.jsx
 import React, { useEffect, useState } from 'react';
 import StatsGrid from './StatsGrid';
 import TransactionsPanel from './TransactionsPanel';

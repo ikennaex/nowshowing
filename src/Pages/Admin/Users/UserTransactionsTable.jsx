@@ -1,7 +1,7 @@
 // pages/admin/users/UserTransactionsTable.jsx
 import React from 'react';
-import DataTable from '../../../components/Shared/DataTable';
-import StatusBadge, { statusTone } from '../../../components/Shared/StatusBadge';
+import DataTable from '../../../Components/Shared/DataTable';
+import StatusBadge, { statusTone } from '../../../Components/Shared/StatusBadge';
 import { formatCurrency, formatDate } from '../../../utils/formatters';
 
 export default function UserTransactionsTable({ transactions, loading, error, onRetry }) {

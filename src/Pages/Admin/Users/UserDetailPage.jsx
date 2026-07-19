@@ -6,8 +6,8 @@ import { useUserDetail } from '../../../hooks/useUserDetail';
 import UserInfoCard from './UserInfoCard';
 import TransactionFilters from './TransactionFilters';
 import UserTransactionsTable from './UserTransactionsTable';
-import Pagination, { PageSizeSelect } from '../../../components/Shared/Pagination';
-import Spinner from '../../../components/Shared/Spinner';
+import Pagination, { PageSizeSelect } from '../../../Components/Shared/Pagination';
+import Spinner from '../../../Components/Shared/Spinner';
 
 export default function UserDetailPage() {
   const { id } = useParams();
