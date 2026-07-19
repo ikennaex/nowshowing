@@ -1,6 +1,6 @@
 // pages/admin/users/UserInfoCard.jsx
 import React from 'react';
-import StatusBadge, { statusTone, verifiedTone } from '../../../components/Shared/StatusBadge';
+import StatusBadge, { statusTone, verifiedTone } from '../../../Components/Shared/StatusBadge';
 import { formatCurrency, formatDate } from '../../../utils/formatters';
 
 export default function UserInfoCard({ user }) {
