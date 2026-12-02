@@ -5,7 +5,7 @@ import { useDebounce } from '../../hooks/useDebounce';
 
 /**
  * Controlled search box that debounces onChange calls to the parent.
- * The parent still owns the "committed" search value — this component
+ * The parent still owns the "committed" search value - this component
  * just keeps keystrokes feeling instant while network calls stay debounced.
  */
 export default function SearchInput({

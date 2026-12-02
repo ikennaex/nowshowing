@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /**
  * Generic pagination bar. Works off a `pagination` object shaped like
- * { page, limit, total, totalPages } — the shape both /admin/users and
+ * { page, limit, total, totalPages } - the shape both /admin/users and
  * /admin/user/:id/transactions return.
  */
 export default function Pagination({ pagination, onPageChange }) {

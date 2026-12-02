@@ -5,7 +5,7 @@ import Spinner from './Spinner';
 
 /**
  * Generic "are you sure?" modal used by suspend / activate / verify /
- * freeze / unfreeze — anything that just needs a yes/no confirmation
+ * freeze / unfreeze - anything that just needs a yes/no confirmation
  * before hitting an endpoint.
  */
 export default function ConfirmModal({

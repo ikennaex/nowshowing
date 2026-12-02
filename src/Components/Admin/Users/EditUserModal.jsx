@@ -38,7 +38,7 @@ export default function EditUserModal({ open, onClose, user, onSuccess }) {
     e.preventDefault();
     if (!user) return;
 
-    // Diff against the original user record — only send what changed.
+    // Diff against the original user record - only send what changed.
     const original = {
       fullname: user.fullname || user.name || '',
       email: user.email || '',

@@ -41,8 +41,16 @@ import axios from 'axios'
 import DeleteAccountPage from './Pages/DeleteAccountPage'
 import DeleteAccountRequest from './Pages/DeleteAccountRequest'
 import AdminDashboard from './Components/Admin/AdminDashboard'
-import { baseUrl } from './baseUrl'
+import AdminLayout from './Components/Admin/AdminLayout'
 import { ToastProvider } from './Context/ToastContext'
+
+import SmmOrdersPage from './Pages/Admin/SmmOrders/SmmOrdersPage'
+import VirtualAccountsPage from './Pages/Admin/VirtualAccounts/VirtualAccountsPage'
+import VtuTransactionsPage from './Pages/Admin/Vtu/VtuTransactionsPage'
+import VtuConfigPage from './Pages/Admin/Vtu/VtuConfigPage'
+import AuditLogPage from './Pages/Admin/AuditLog/AuditLogPage'
+import ReportsPage from './Pages/Admin/Reports/ReportsPage'
+import CommentsPage from './Pages/Admin/Comments/CommentsPage'
 
 axios.defaults.withCredentials = true;
 
@@ -76,11 +84,21 @@ const App = () => {
 
         {/* ADMIN ROUTES */}
         <Route element={<AdminProtectedRoutes />}>
-        <Route path="/admin-dashboard"  element={<AdminDashboard endpoint={baseUrl + 'admin/dashboard'}  />} />
+        {/* Shared sidebar shell for the dashboard, Users, and everything added this round. */}
+        <Route element={<AdminLayout />}>
+          <Route path="/admin-dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/users" element={<UsersPage />} />
+          <Route path="/admin/users/:id" element={<UserDetailPage />} />
+          <Route path="/admin/smm-orders" element={<SmmOrdersPage />} />
+          <Route path="/admin/virtual-accounts" element={<VirtualAccountsPage />} />
+          <Route path="/admin/vtu/transactions" element={<VtuTransactionsPage />} />
+          <Route path="/admin/vtu/config" element={<VtuConfigPage />} />
+          <Route path="/admin/audit-log" element={<AuditLogPage />} />
+          <Route path="/admin/reports" element={<ReportsPage />} />
+          <Route path="/admin/comments" element={<CommentsPage />} />
+        </Route>
 
-        <Route path="/admin/users" element={<UsersPage />} />
-        <Route path="/admin/users/:id" element={<UserDetailPage />} />
-
+        {/* Legacy movie/blog/ad admin pages - kept outside AdminLayout, unstyled/untouched. */}
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/admin/createcinemamovie" element={<CreateCinemaMovie />} />
         <Route path="/admin/setshowtime/:id" element={<SetShowtime />} />

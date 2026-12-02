@@ -108,7 +108,7 @@ export async function unfreezeWallet(id) {
 
 /**
  * GET /admin/user/:id/transactions?page=&limit=&type=&status=&startDate=&endDate=
- * Returns { transactions, pagination } (or equivalent — see useUserDetail.js
+ * Returns { transactions, pagination } (or equivalent - see useUserDetail.js
  * for the small amount of shape-normalization applied on top of this).
  */
 export async function getUserTransactions(

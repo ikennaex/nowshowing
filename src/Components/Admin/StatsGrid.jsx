@@ -1,11 +1,13 @@
 // components/StatsGrid.jsx
 import React from 'react';
+import { Users, Wallet, TrendingUp, CalendarClock, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import StatCard from './StatCard';
 import { formatNaira } from '../utils/format';
 
 /**
- * Renders the top-level metrics row from the `stats` object returned by
- * GET /admin/dashboard (or equivalent).
+ * Renders the top-level metrics from GET /admin/dashboard, grouped into
+ * three scannable rows (who's here / how much money / how orders are
+ * doing) instead of one flat grid of eight look-alike tiles.
  *
  * Expected shape:
  * {
@@ -28,47 +30,63 @@ export default function StatsGrid({ stats }) {
   } = stats;
 
   return (
-    <div className="mb-7 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
-      <StatCard
-        label="Total Users"
-        value={totalUsers.toLocaleString()}
-        sublabel={`${activeUsers.toLocaleString()} active`}
-        accent="#38BDF8"
-        showSignal
-      />
-      <StatCard
-        label="Wallet Balance"
-        value={formatNaira(walletBalance)}
-        sublabel="Across all user wallets"
-        accent="#22D3AE"
-      />
-      <StatCard
-        label="Total Revenue"
-        value={formatNaira(totalRevenue)}
-        sublabel="Lifetime"
-        accent="#F0B429"
-      />
-      <StatCard
-        label="Today's Revenue"
-        value={formatNaira(todayRevenue)}
-        sublabel={todayRevenue === 0 ? 'No revenue yet today' : 'So far today'}
-        accent="#A78BFA"
-      />
-      <StatCard
-        label="Successful Orders"
-        value={successfulOrders.toLocaleString()}
-        accent="#22D3AE"
-      />
-      <StatCard
-        label="Pending Orders"
-        value={pendingOrders.toLocaleString()}
-        accent="#F0B429"
-      />
-      <StatCard
-        label="Failed Orders"
-        value={failedOrders.toLocaleString()}
-        accent="#FF6B6B"
-      />
+    <div className="mb-7 flex flex-col gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
+        <StatCard
+          label="Total Users"
+          value={totalUsers.toLocaleString()}
+          sublabel={`${activeUsers.toLocaleString()} active in last 30 days`}
+          accent="#38BDF8"
+          icon={Users}
+        />
+        <StatCard
+          label="Wallet Balance"
+          value={formatNaira(walletBalance)}
+          sublabel="Across all user wallets"
+          accent="#22D3AE"
+          icon={Wallet}
+        />
+        <StatCard
+          label="Total Revenue"
+          value={formatNaira(totalRevenue)}
+          sublabel="Lifetime"
+          accent="#F0B429"
+          icon={TrendingUp}
+        />
+        <StatCard
+          label="Today's Revenue"
+          value={formatNaira(todayRevenue)}
+          sublabel={todayRevenue === 0 ? 'No revenue yet today' : 'So far today'}
+          accent="#A78BFA"
+          icon={CalendarClock}
+        />
+      </div>
+
+      <div>
+        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted">
+          Orders
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3.5">
+          <StatCard
+            label="Successful"
+            value={successfulOrders.toLocaleString()}
+            accent="#22D3AE"
+            icon={CheckCircle2}
+          />
+          <StatCard
+            label="Pending"
+            value={pendingOrders.toLocaleString()}
+            accent="#F0B429"
+            icon={Clock}
+          />
+          <StatCard
+            label="Failed"
+            value={failedOrders.toLocaleString()}
+            accent="#FF6B6B"
+            icon={XCircle}
+          />
+        </div>
+      </div>
     </div>
   );
 }

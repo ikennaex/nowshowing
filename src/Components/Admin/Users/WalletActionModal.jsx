@@ -9,7 +9,7 @@ const inputClass =
   'w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-teal-500 focus:outline-none';
 
 /**
- * Shared modal for "Credit Wallet" and "Debit Wallet" — same fields
+ * Shared modal for "Credit Wallet" and "Debit Wallet" - same fields
  * (amount + reason), different endpoint and copy depending on `mode`.
  */
 export default function WalletActionModal({ open, onClose, user, mode, onSuccess }) {

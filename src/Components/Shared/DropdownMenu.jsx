@@ -4,7 +4,7 @@ import { MoreVertical } from 'lucide-react';
 
 /**
  * Generic kebab-menu dropdown. Pass `items`: an array of
- * { label, icon?, onClick, tone? } — tone 'danger' renders in red.
+ * { label, icon?, onClick, tone? } - tone 'danger' renders in red.
  * Closes on outside click or Escape.
  */
 export default function DropdownMenu({ items }) {

@@ -11,7 +11,7 @@ export function formatNaira(amount) {
 }
 
 export function formatDateTime(isoString) {
-  if (!isoString) return '—';
+  if (!isoString) return '-';
   const date = new Date(isoString);
   return new Intl.DateTimeFormat('en-NG', {
     day: '2-digit',
@@ -22,7 +22,7 @@ export function formatDateTime(isoString) {
 }
 
 export function formatRelativeTime(isoString) {
-  if (!isoString) return '—';
+  if (!isoString) return '-';
   const then = new Date(isoString).getTime();
   const now = Date.now();
   const diffMs = now - then;
@@ -91,7 +91,7 @@ export const STATUS_META = {
   failed: { text: 'text-rose-400', tint: 'bg-rose-400/10' },
 };
 
-// Accent tokens used by StatCard — each key maps to a matching set of
+// Accent tokens used by StatCard - each key maps to a matching set of
 // Tailwind classes so callers can pass a short name ('sky', 'teal', ...)
 // instead of juggling multiple class strings.
 export const ACCENTS = {

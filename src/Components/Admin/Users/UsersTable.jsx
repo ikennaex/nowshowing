@@ -74,12 +74,12 @@ export default function UsersTable({ users, loading, error, onRetry, onChanged }
           onClick={() => navigate(`/admin/users/${u._id}`)}
           className="font-medium text-slate-100 hover:text-teal-400 hover:underline"
         >
-          {u.fullname || u.firstName + ' ' + u.lastName || '—'}
+          {u.fullname || u.firstName + ' ' + u.lastName || '-'}
         </button>
       ),
     },
     { key: 'email', header: 'Email' },
-    { key: 'phone', header: 'Phone', render: (u) => u.phoneNumber || '—' },
+    { key: 'phone', header: 'Phone', render: (u) => u.phoneNumber || '-' },
     {
       key: 'walletBalance',
       header: 'Wallet Balance',
