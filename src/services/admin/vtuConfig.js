@@ -29,3 +29,24 @@ export async function deleteVtuConfig(id) {
   const { data } = await axiosClient.delete(`admin/vtu/config/${id}`);
   return data;
 }
+
+/**
+ * GET /admin/vtu/lookup/networks?service=
+ * Live list of networks/providers straight from the VTU provider, so the
+ * override form can offer a real dropdown instead of free text. Returns
+ * [{ value, label }].
+ */
+export async function getVtuNetworkOptions(service) {
+  const { data } = await axiosClient.get('admin/vtu/lookup/networks', { params: { service } });
+  return data?.data || [];
+}
+
+/**
+ * GET /admin/vtu/lookup/plans?service=&network=
+ * Only meaningful for data/cable - airtime has no plan concept, and
+ * electricity's "plans" endpoint is actually the disco list.
+ */
+export async function getVtuPlanOptions(service, network) {
+  const { data } = await axiosClient.get('admin/vtu/lookup/plans', { params: { service, network } });
+  return data?.data || [];
+}
