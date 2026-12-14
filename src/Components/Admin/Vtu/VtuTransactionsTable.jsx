@@ -4,16 +4,42 @@ import DataTable from '../../Shared/DataTable';
 import StatusBadge, { statusTone } from '../../Shared/StatusBadge';
 import { formatCurrency, formatDate, shortId } from '../../../utils/formatters';
 
-// VTU purchase controllers set slightly different meta keys per service
-// (airtime: network + mobile_number; data/cable/electricity vary) - meta
-// is a schema-less Object, so this reads defensively across the likely
-// field names rather than assuming one shape.
+// Confirmed per-service meta shapes (from the actual debitWallet calls in
+// each buy* controller) — the "network" and "recipient" concepts live
+// under a different key per service, not one consistent name:
+//   airtime:     { service, network, mobile_number }
+//   data:        { service, network, plan_code }            (no recipient stored)
+//   cable:       { service, iuc, identifier, plan }          (identifier = provider, iuc = recipient)
+//   electricity: { service, identifier, meter, plan, type }  (plan = disco, meter = recipient)
 function metaNetwork(meta) {
-  return meta?.network || meta?.provider || meta?.disco || meta?.cableProvider || '-';
+  switch (meta?.service) {
+    case 'airtime':
+    case 'data':
+      return meta.network || '-';
+    case 'cable':
+      return meta.identifier || '-';
+    case 'electricity':
+      return meta.plan || '-';
+    default:
+      return '-';
+  }
 }
 
 function metaRecipient(meta) {
-  return meta?.mobile_number || meta?.phone || meta?.smartCardNumber || meta?.meterNumber || '-';
+  switch (meta?.service) {
+    case 'airtime':
+      return meta.mobile_number || '-';
+    case 'cable':
+      return meta.iuc || '-';
+    case 'electricity':
+      return meta.meter || '-';
+    case 'data':
+      // No phone/recipient is ever passed into debitWallet's meta for data
+      // purchases — the plan code is the only other identifying detail.
+      return meta.plan_code ? `Plan ${meta.plan_code}` : '-';
+    default:
+      return '-';
+  }
 }
 
 export default function VtuTransactionsTable({ transactions, loading, error, onRetry }) {
